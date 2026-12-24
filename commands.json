@@ -1,0 +1,463 @@
+{
+  "botName": "بوت واتساب",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-24T15:45:03.664Z",
+  "sections": [
+    {
+      "id": "general",
+      "title": "عام",
+      "emoji": "🧩"
+    },
+    {
+      "id": "media",
+      "title": "وسائط",
+      "emoji": "🎬"
+    },
+    {
+      "id": "info",
+      "title": "معلومات",
+      "emoji": "📊"
+    },
+    {
+      "id": "admin",
+      "title": "إدارة",
+      "emoji": "🛡️"
+    }
+  ],
+  "commands": [
+    {
+      "name": "menu",
+      "aliases": [
+        "القائمة",
+        "المنيو",
+        "قائمة"
+      ],
+      "section": "general",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "عرض كل الأوامر مرتبة في أقسام",
+      "usage": ".menu",
+      "examples": [
+        ".menu"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "help",
+      "aliases": [
+        "مساعدة",
+        "المساعدة",
+        "شرح"
+      ],
+      "section": "general",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "شرح الاستخدام أو تفاصيل أمر معين",
+      "usage": ".help [اسم الأمر]",
+      "examples": [
+        ".help",
+        ".help sticker"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "ping",
+      "aliases": [
+        "بينج",
+        "اختبار"
+      ],
+      "section": "general",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "قياس سرعة استجابة البوت",
+      "usage": ".ping",
+      "examples": [
+        ".ping"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "owner",
+      "aliases": [
+        "المالك",
+        "المطور"
+      ],
+      "section": "general",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "معلومات مالك البوت والتواصل معه",
+      "usage": ".owner",
+      "examples": [
+        ".owner"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "sticker",
+      "aliases": [
+        "ملصق",
+        "استيكر"
+      ],
+      "section": "media",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "تحويل صورة أو فيديو قصير إلى ملصق واتساب",
+      "usage": ".sticker (بالرد على صورة أو فيديو)",
+      "examples": [
+        "رد على صورة واكتب .sticker"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "toimg",
+      "aliases": [
+        "صورة",
+        "تحويل"
+      ],
+      "section": "media",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "تحويل ملصق إلى صورة PNG",
+      "usage": ".toimg (بالرد على ملصق)",
+      "examples": [
+        "رد على ملصق واكتب .toimg"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "video",
+      "aliases": [
+        "فيديو"
+      ],
+      "section": "media",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "تنزيل فيديو من رابط مدعوم (يوتيوب وغيره)",
+      "usage": ".video <رابط>",
+      "examples": [
+        ".video https://youtu.be/xxxxxxxxxxx"
+      ],
+      "notes": "يحتاج yt-dlp متسطّب على الجهاز. الحد الأقصى للحجم من الإعدادات (max_media_mb)."
+    },
+    {
+      "name": "song",
+      "aliases": [
+        "أغنية",
+        "اغنية"
+      ],
+      "section": "media",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "تنزيل الصوت من رابط مدعوم كملف MP3",
+      "usage": ".song <رابط>",
+      "examples": [
+        ".song https://youtu.be/xxxxxxxxxxx"
+      ],
+      "notes": "يحتاج yt-dlp. لو عايز تبحث بالاسم استخدم .play."
+    },
+    {
+      "name": "play",
+      "aliases": [
+        "شغل",
+        "بحث"
+      ],
+      "section": "media",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "البحث عن مقطع صوتي بالاسم وإرساله",
+      "usage": ".play <اسم الأغنية>",
+      "examples": [
+        ".play عمرو دياب نور العين"
+      ],
+      "notes": "يستخدم yt-dlp مع ytsearch. لو عندك الرابط استخدم .song."
+    },
+    {
+      "name": "status",
+      "aliases": [
+        "ستوري",
+        "حالة"
+      ],
+      "section": "media",
+      "roles": [
+        "المالك"
+      ],
+      "desc": "حفظ حالات واتساب (الستوري) اللي وصلت للبوت",
+      "usage": ".status [list | save [عدد]]",
+      "examples": [
+        ".status list",
+        ".status save 3",
+        "رد على ستوري واكتب .status save"
+      ],
+      "notes": "البوت بيحفظ الحالات اللي واتساب بيوصّلها للجهاز المرتبط بس — مش كل حالات جهات الاتصال.\nالملفات بتتحفظ في مجلد data/status على السيرفر."
+    },
+    {
+      "name": "info",
+      "aliases": [
+        "معلومات",
+        "عن"
+      ],
+      "section": "info",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "معلومات البوت والإصدار والإمكانات",
+      "usage": ".info",
+      "examples": [
+        ".info"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "uptime",
+      "aliases": [
+        "التشغيل",
+        "مدة"
+      ],
+      "section": "info",
+      "roles": [
+        "الجميع"
+      ],
+      "desc": "مدة تشغيل البوت منذ آخر مرة اشتغل",
+      "usage": ".uptime",
+      "examples": [
+        ".uptime"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "stats",
+      "aliases": [
+        "إحصائيات"
+      ],
+      "section": "info",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "إحصائيات الاستخدام والأوامر الأكثر طلبًا",
+      "usage": ".stats",
+      "examples": [
+        ".stats"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "settings",
+      "aliases": [
+        "إعدادات",
+        "اعدادات"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك"
+      ],
+      "desc": "عرض وتغيير إعدادات البوت",
+      "usage": ".settings [الإعداد] [القيمة]",
+      "examples": [
+        ".settings",
+        ".settings bot_name بوت القاهرة",
+        ".settings autoreply off"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "restart",
+      "aliases": [
+        "إعادة",
+        "اعادة"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك"
+      ],
+      "desc": "إعادة تشغيل البوت (للمالك فقط)",
+      "usage": ".restart",
+      "examples": [
+        ".restart"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "addadmin",
+      "aliases": [
+        "ترقية"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك"
+      ],
+      "desc": "ترقية مستخدم إلى مشرف",
+      "usage": ".addadmin <رقم> أو بالرد على رسالته",
+      "examples": [
+        ".addadmin 201012345678"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "deladmin",
+      "aliases": [
+        "تنزيل"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك"
+      ],
+      "desc": "إلغاء صلاحية مشرف",
+      "usage": ".deladmin <رقم>",
+      "examples": [
+        ".deladmin 201012345678"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "admins",
+      "aliases": [
+        "المشرفين"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "عرض قائمة المشرفين",
+      "usage": ".admins",
+      "examples": [
+        ".admins"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "ban",
+      "aliases": [
+        "حظر",
+        "منع"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "منع شخص من استخدام البوت",
+      "usage": ".ban <رقم> [السبب]",
+      "examples": [
+        ".ban 201012345678 سبام"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unban",
+      "aliases": [
+        "فك"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "فك الحظر عن شخص",
+      "usage": ".unban <رقم>",
+      "examples": [
+        ".unban 201012345678"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "banned",
+      "aliases": [
+        "المحظورين"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "عرض قائمة المحظورين",
+      "usage": ".banned",
+      "examples": [
+        ".banned"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "autoreply",
+      "aliases": [
+        "الردود"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "إدارة الردود التلقائية",
+      "usage": ".autoreply [list | on | off | add كلمة | رد | del كلمة | test نص]",
+      "examples": [
+        ".autoreply list",
+        ".autoreply add أهلاً | أهلاً بيك 🌟",
+        ".autoreply del أهلاً",
+        ".autoreply test السلام عليكم"
+      ],
+      "notes": "رموز خاصة في الرد: @menu يعرض القائمة، @help يعرض المساعدة، @welcome يستخدم رسالة الترحيب."
+    },
+    {
+      "name": "welcome",
+      "aliases": [
+        "ترحيب"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "عرض أو تغيير رسالة الترحيب",
+      "usage": ".welcome [النص الجديد]",
+      "examples": [
+        ".welcome أهلاً بيك في بوت القاهرة 🌟"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "logs",
+      "aliases": [
+        "السجلات"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "آخر الأخطاء والعمليات المسجلة",
+      "usage": ".logs [عدد]",
+      "examples": [
+        ".logs",
+        ".logs 20"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "users",
+      "aliases": [
+        "المستخدمين"
+      ],
+      "section": "admin",
+      "roles": [
+        "المالك",
+        "مشرف"
+      ],
+      "desc": "آخر المستخدمين اللي كلّموا البوت",
+      "usage": ".users [عدد]",
+      "examples": [
+        ".users"
+      ],
+      "notes": ""
+    }
+  ]
+}
